@@ -228,7 +228,10 @@ visible on the dark wall.
   anyone can check. Where the honest answer is "still early," say that — the
   `.ledger` component exists for exactly this and replaced the old vanity stat
   row on the case studies.
-- One accent color, used sparingly — links, hovers, one word per page.
+- **Headings are plain names.** "Architecture", "UTern", "Contact". No
+  taglines, no second sentence, no self-description. Body copy is factual:
+  what the project is, where, when, role, tools. The work carries the rest.
+- One accent color, used sparingly — links, hovers, labels.
 - No new fonts. Space Grotesk for display, Inter Tight for body, JetBrains Mono
   for labels only.
 - Curation over volume. Five items in Work, maximum.

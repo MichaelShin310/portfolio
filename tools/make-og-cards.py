@@ -3,7 +3,8 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r"C:\Users\micha\Projects\michael-portfolio"
+# The checkout this script lives in, so a worktree builds its own cards.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT  = os.path.join(ROOT, "img", "og")
 os.makedirs(OUT, exist_ok=True)
 
@@ -101,24 +102,24 @@ def card(out_name, title, desc, art, accent_last=False, title_px=64):
     print("%-22s %6.1f KB" % (out_name, os.path.getsize(p)/1024))
 
 CARDS = [
- ("home.jpg",         "Brand, growth and product.",
-  "CMO at UTern. I write the brand, run the growth, and merge the code.",
-  lambda w,h: cover("img/architecture/fish-market-exterior.jpg", w, h), True, 62),
+ ("home.jpg",         "Architecture, brand and product.",
+  "Architecture student at the University of Miami. CMO at UTern.",
+  lambda w,h: cover("img/architecture/fish-market-exterior.jpg", w, h), False, 62),
  ("utern.jpg",        "UTern",
-  "Brand voice, launch content, and the surfaces it lives on \u2014 shipped to production.",
+  "Brand, growth and product work. CMO, May 2026 to present.",
   lambda w,h: mark("img/utern/utern-logo-white-trim.png", w, h, 0.70), False, 76),
  ("architecture.jpg", "Architecture",
   "Studio work \u00b7 University of Miami B.Arch",
   lambda w,h: cover("img/architecture/fish-market-arcade.jpg", w, h), False, 68),
  ("apex.jpg",         "APEX STUDENT",
-  "A brand system, a website, and a character named LOLA.",
+  "Brand system, product UI and the LOLA character.",
   lambda w,h: mark("img/apex/lola-wave-web.png", w, h, 0.58), False, 62),
  ("photography.jpg",  "Photography",
   "Winner, 2026 Michele Edelson Photography Award.",
   lambda w,h: cover("img/photography/bouquet-for-the-rain.jpg", w, h), False, 68),
- ("about.jpg",        "I study buildings and build brands.",
+ ("about.jpg",        "About",
   "Architecture student at the University of Miami. CMO at UTern.",
-  lambda w,h: cover("img/photography/frame-03.jpg", w, h), False, 56),
+  lambda w,h: cover("img/photography/frame-03.jpg", w, h), False, 76),
 ]
 
 for name, title, desc, art, acc, px in CARDS:
