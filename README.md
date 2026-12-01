@@ -10,9 +10,8 @@ for labels. Hairline rules instead of decoration.
 ```
 index.html          Homepage — the motion rebuild (see below)
 utern.html          Flagship case study — UTern (brand + shipped product work)
-architecture.html   Studio work index (fish market flagship + projects + coursework)
+architecture.html   Studio work index (Deering Estate lead + fish market + coursework)
 apex-student.html   Case study — APEX STUDENT (LOLA)
-stamped.html        Concept study — Stamped
 photography.html    Visual archive + 2026 Michele Edelson Photography Award
 about.html          About page
 css/style.css       Shared styling + design tokens (:root). Inner pages only.
@@ -31,9 +30,8 @@ robots.txt
 ```
 
 Work order on the homepage: **UTern first** (full-width lead card), then
-Architecture, APEX STUDENT, Stamped, Photography. The next-project chain
-follows the same loop: UTern → Architecture → APEX → Stamped → Photography →
-UTern.
+Architecture, APEX STUDENT, Photography. The next-project chain follows the
+same loop: UTern → Architecture → APEX → Photography → UTern.
 
 ## The homepage motion system
 

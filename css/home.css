@@ -372,8 +372,8 @@ html.motion .name-stage:hover::after { opacity: 1; }
 .work { padding: clamp(5rem, 14vh, 9rem) 0; }
 
 /* Base layout is a wrapping grid — the same rule as everywhere else on this
-   page: a clipped lane that nothing can translate would hide three of the
-   five projects the moment the CDN fails. The drift is layered on top. */
+   page: a clipped lane that nothing can translate would hide most of the
+   projects the moment the CDN fails. The drift is layered on top. */
 .work-lane {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

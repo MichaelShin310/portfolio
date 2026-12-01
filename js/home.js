@@ -430,8 +430,14 @@
     if (!lane) return;
 
     // Duplicate the set, then travel exactly half the lane. The loop point
-    // is pixel-identical to the start, so the wrap is invisible.
-    lane.innerHTML += lane.innerHTML;
+    // is pixel-identical to the start, so the wrap is invisible. One set of
+    // four cards is narrower than a wide monitor, and half a lane narrower
+    // than the viewport runs out of cards before it wraps — so each half
+    // holds as many sets as it takes to cover the screen.
+    var set = lane.innerHTML;
+    var sets = Math.max(1, Math.ceil(window.innerWidth / (lane.scrollWidth || 1)));
+    if (sets > 4) sets = 4;
+    lane.innerHTML = new Array(sets * 2 + 1).join(set);
 
     gsap.to(lane.children, {
       opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.06,
@@ -440,7 +446,7 @@
 
     var drift = gsap.fromTo(lane,
       { xPercent: 0 },
-      { xPercent: -50, duration: 46, ease: "none", repeat: -1 });
+      { xPercent: -50, duration: 37 * sets, ease: "none", repeat: -1 });
 
     var settle;
     ScrollTrigger.create({
