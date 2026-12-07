@@ -1107,3 +1107,109 @@ html.motion .reveal {
   font-weight: 500;
   letter-spacing: -0.03em;
 }
+
+/* ================================================================
+   CINEMATIC LAYER (2026-12). A condensed serif italic carries the
+   big headings; the grotesk keeps everything you read. Soft light
+   from above instead of flat black. Pills label tools and roles.
+   ================================================================ */
+
+:root {
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --glow: rgba(255, 77, 0, 0.07);
+}
+
+/* Light from above, fixed to the viewport so it never scrolls away. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -12%, rgba(246, 245, 241, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 110%, var(--glow), transparent 70%);
+}
+
+/* The display headline: serif italic, upright caps, set tight. */
+.serif-head,
+.hero h1,
+.case-hero h1,
+.about-grid h1,
+.site-foot h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+.hero h1,
+.case-hero h1,
+.about-grid h1 { font-size: clamp(3.4rem, 10vw, 8.5rem); }
+
+.site-foot h2 { font-size: clamp(2.8rem, 8vw, 6.5rem); }
+
+/* Section heads read better in sentence case at this size. */
+.sec-head h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Pills: small rounded labels for tools and roles. */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pills > span {
+  display: inline-block;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(246, 245, 241, 0.04);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: rgba(246, 245, 241, 0.82);
+}
+
+/* Status pill with a live dot. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.7);
+  backdrop-filter: blur(8px);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(61, 220, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot { animation: none; }
+}

@@ -21,7 +21,7 @@
   <meta name="twitter:creator" content="@mshinstudio" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/home.css" />
@@ -148,9 +148,33 @@
         <div class="name-reveal">
           <h1 class="name">
             <span class="name-line">Michael</span>
-            <span class="name-line">Shin</span>
+            <span class="name-line name-serif">Shin</span>
           </h1>
           <p class="name-sub">Architecture, University of Miami — and brand, growth and product at UTern.</p>
+          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS. Every figure here is also on utern.html or about.html with
+         its source; do not add one that isn't. -->
+    <section class="numbers" aria-label="In numbers">
+      <div class="numbers-grid">
+        <div class="stat">
+          <span class="stat-num" data-count="3.98" data-dec="2">3.98</span>
+          <span class="stat-label">Cumulative GPA<br />University of Miami</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="62">62</span>
+          <span class="stat-label">Pull requests merged<br />into UTern's product</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="2440" data-sep="1">2,440</span>
+          <span class="stat-label">Search clicks to utern.ai<br />28 days to Nov 22, 2026</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2026</span>
+          <span class="stat-label">Michele Edelson<br />Photography Award</span>
         </div>
       </div>
     </section>
@@ -162,7 +186,7 @@
         <img class="spine-img" src="img/architecture/fish-market-exterior.jpg" alt="Miami River Fish Market, exterior render from the water" />
         <div class="spine-veil" aria-hidden="true"></div>
         <div class="spine-copy">
-          <h2 class="spine-title">Architecture</h2>
+          <h2 class="spine-title serif-head">Architecture</h2>
           
           <a class="link-arrow" href="architecture.html" data-magnetic>See the studio work</a>
         </div>
@@ -174,55 +198,70 @@
     <!-- 4 — THE WORK. A lane that never stops moving; hovering a card
          pulls it forward and holds the lane still. -->
     <section class="work" id="work">
+      <div class="work-head">
+        <h2 class="serif-head">Selected work</h2>
+        <span class="label">Four projects</span>
+      </div>
       <div class="work-lane">
-          <a class="wcard" href="utern.html">
+          <a class="wcard" href="utern.html" style="--bezel: linear-gradient(140deg, #ff5a8a,#5b3cff)">
             <span class="wcard-frame"><img src="img/utern/utern-landing-birdee.jpg" alt="UTern — your AI for landing an internship" loading="lazy" style="object-position: 50% 0; transform-origin: 50% 0" /></span>
             <span class="wcard-meta">
               <span class="wcard-name">UTern</span>
               <span class="wcard-line">An AI internship agent. Brand, growth, and 60+ pull requests into the product.</span>
+              <span class="pills"><span>Brand</span><span>Growth</span><span>Next.js</span></span>
             </span>
           </a>
-          <a class="wcard" href="architecture.html">
+          <a class="wcard" href="architecture.html" style="--bezel: linear-gradient(140deg, #d8b48a,#4a5d6e)">
             <span class="wcard-frame"><img src="img/architecture/fish-market-interior.jpg" alt="Miami River Fish Market, market floor" loading="lazy" /></span>
             <span class="wcard-meta">
               <span class="wcard-name">Architecture</span>
               <span class="wcard-line">Studio work, University of Miami. Deering Estate, Miami River Fish Market.</span>
+              <span class="pills"><span>Studio</span><span>Rhino</span><span>AutoCAD</span></span>
             </span>
           </a>
-          <a class="wcard" href="apex-student.html">
+          <a class="wcard" href="apex-student.html" style="--bezel: linear-gradient(140deg, #7ad98a,#1d4d3a)">
             <span class="wcard-frame"><img src="img/apex/card-intro.jpg" alt="LOLA, the APEX STUDENT character" loading="lazy" /></span>
             <span class="wcard-meta">
               <span class="wcard-name">APEX STUDENT</span>
               <span class="wcard-line">Brand system, product UI and the LOLA character for a scheduling app.</span>
+              <span class="pills"><span>Brand</span><span>UI</span><span>Character</span></span>
             </span>
           </a>
-          <a class="wcard" href="photography.html">
+          <a class="wcard" href="photography.html" style="--bezel: linear-gradient(140deg, #e9e4da,#5a4f45)">
             <span class="wcard-frame"><img src="img/photography/bouquet-for-the-rain.jpg" alt="Bouquet for the Rain" loading="lazy" /></span>
             <span class="wcard-meta">
               <span class="wcard-name">Photography</span>
               <span class="wcard-line">Winner, 2026 Michele Edelson Photography Award.</span>
+              <span class="pills"><span>Canon R6 Mark II</span><span>Lightroom</span></span>
             </span>
           </a>
       </div>
     </section>
 
-    <!-- 5 — FLAGSHIP -->
+    <!-- 5 — FLAGSHIP. Three real screens from the shipped product. -->
     <section class="flagship">
-      <img class="flagship-mark" src="img/utern/utern-logo-white-trim.png" alt="UTern" loading="lazy" />
-      
-      <p class="flagship-body">
-        CMO since May 2026. Brand voice, content and organic growth, with
-        no paid acquisition. Built the
-        blog, the newsletter and the analytics in the production Next.js app,
-        across 60+ merged pull requests.
-      </p>
-      <a class="link-arrow" href="utern.html" data-magnetic>Read the case study</a>
+      <div class="flagship-copy">
+        <img class="flagship-mark" src="img/utern/utern-logo-white-trim.png" alt="UTern" loading="lazy" />
+        <p class="flagship-body">
+          CMO since May 2026. Brand voice, content and organic growth, with
+          no paid acquisition. Built the
+          blog, the newsletter and the analytics in the production Next.js app,
+          across 62 merged pull requests.
+        </p>
+        <span class="pills"><span>Brand</span><span>Content</span><span>SEO</span><span>Next.js</span><span>Supabase</span></span>
+        <a class="link-arrow" href="utern.html" data-magnetic>Read the case study</a>
+      </div>
+      <div class="flagship-screens" aria-hidden="true">
+        <span class="phone phone-l"><img src="img/utern/utern-home.jpg" alt="" loading="lazy" /></span>
+        <span class="phone phone-c"><img src="img/utern/utern-landing-birdee.jpg" alt="" loading="lazy" /></span>
+        <span class="phone phone-r"><img src="img/utern/utern-conversation.jpg" alt="" loading="lazy" /></span>
+      </div>
     </section>
 
     <!-- 6 — TOOLS -->
     <section class="tools">
       <div class="tools-intro">
-        <h2>Tools</h2>
+        <h2 class="serif-head">Tools</h2>
       </div>
 
       <div class="tool-rows">
@@ -261,7 +300,7 @@
 
   <footer class="site-foot" id="contact">
     <div class="wrap">
-      <h2 class="foot-head">Contact</h2>
+      <h2 class="foot-head serif-head">Contact</h2>
       
       <a class="foot-mail" href="mailto:michaelshin310@gmail.com" data-magnetic>michaelshin310@gmail.com</a>
       <div class="foot-links">

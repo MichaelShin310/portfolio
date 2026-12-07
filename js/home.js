@@ -78,6 +78,28 @@
     update();
   })();
 
+  /* iOS Safari will not paint a frame it was told to seek to until the
+     video has played at least once, so a scrubbed clip sits frozen on its
+     first frame. A muted play-then-pause on the first touch unlocks it.
+     Harmless everywhere else. */
+  (function primeScrubbedVideo() {
+    if (reduced) return;
+    var done = false;
+    function prime() {
+      if (done) return;
+      done = true;
+      Array.prototype.forEach.call(document.querySelectorAll(".lens-media, .name-bed"), function (v) {
+        if (!v.getAttribute("src")) return;
+        var t = v.currentTime;
+        var run = v.play();
+        if (run && run.then) {
+          run.then(function () { v.pause(); v.currentTime = t; }).catch(function () {});
+        }
+      });
+    }
+    window.addEventListener("touchstart", prime, { passive: true, once: true });
+  })();
+
   if (!hasGsap || reduced) return;
 
   root.classList.add("motion");
@@ -124,6 +146,39 @@
 
   arrive(".flagship > *", { trigger: ".flagship", stagger: 0.07 });
   arrive(".tools-intro h2");
+  arrive(".work-head > *", { trigger: ".work", stagger: 0.08 });
+  arrive(".stat", { trigger: ".numbers", stagger: 0.09 });
+
+  /* ---------------- Numbers: count up as they arrive ----------------
+     The markup already holds the real figure, so with no script (or a
+     reduced-motion reader) the number is simply there. */
+  gsap.utils.toArray(".stat-num[data-count]").forEach(function (el, i) {
+    var end = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    var sep = el.hasAttribute("data-sep");
+    var state = { v: 0 };
+    function paint() {
+      var t = state.v.toFixed(dec);
+      if (sep) t = Number(t).toLocaleString("en-US");
+      el.textContent = t;
+    }
+    paint();
+    gsap.to(state, {
+      v: end, duration: 1.6, ease: "expo.out", delay: 0.09 * i, onUpdate: paint,
+      scrollTrigger: { trigger: ".numbers", start: "top 82%" }
+    });
+  });
+
+  /* ---------------- Flagship phones: depth ----------------
+     The side phones sit further back and travel more than the centre one. */
+  gsap.fromTo(".phone-l", { yPercent: 10 }, {
+    yPercent: -10, ease: "none",
+    scrollTrigger: { trigger: ".flagship", start: "top bottom", end: "bottom top", scrub: 0.6 }
+  });
+  gsap.fromTo(".phone-r", { yPercent: 16 }, {
+    yPercent: -16, ease: "none",
+    scrollTrigger: { trigger: ".flagship", start: "top bottom", end: "bottom top", scrub: 0.6 }
+  });
 
   /* ---------------- Name card ----------------
      Tracking opens as the camera settles, then the whole line drifts up
@@ -363,15 +418,22 @@
             reveal.style.setProperty("--rev", "0%");
           } else {
             // The clip is object-fit: cover, so map video space to the page
-            // before comparing it with where the type sits.
-            var vw = stage.clientWidth, vh = stage.clientHeight;
-            var scale = Math.max(vw / VIDEO_W, vh / VIDEO_H);
-            var drawnH = VIDEO_H * scale;
-            var beamPageY = (vh - drawnH) / 2 + lit * drawnH;
-
+            // before comparing it with where the type sits. Measured from the
+            // clip's own box: on a portrait phone it fills only the top of the
+            // stage (css/home.css) so the crystal stays in frame.
+            var bedBox = bed.getBoundingClientRect();
             var box = reveal.getBoundingClientRect();
-            var stageBox = stage.getBoundingClientRect();
-            var frac = (beamPageY - (box.top - stageBox.top)) / box.height;
+            var frac;
+            if (bedBox.bottom < box.bottom) {
+              // The type sits below the film, so the beam never crosses it:
+              // light it with the sweep's progress instead.
+              frac = p * 1.6;
+            } else {
+              var scale = Math.max(bedBox.width / VIDEO_W, bedBox.height / VIDEO_H);
+              var drawnH = VIDEO_H * scale;
+              var beamPageY = bedBox.top + (bedBox.height - drawnH) / 2 + lit * drawnH;
+              frac = (beamPageY - box.top) / box.height;
+            }
             reveal.style.setProperty("--rev", (gsap.utils.clamp(-0.3, 1.6, frac) * 100) + "%");
           }
         }
