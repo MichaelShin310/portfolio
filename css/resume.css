@@ -180,3 +180,14 @@
   .cv-when { padding-top: 0; }
   .cv-tools > div { grid-template-columns: 1fr; gap: 0.5rem; }
 }
+
+/* Cinematic layer: the page title takes the serif like every other page. */
+.cv-hero h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  font-size: clamp(3.4rem, 10vw, 8.5rem);
+}

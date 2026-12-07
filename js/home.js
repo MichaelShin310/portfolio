@@ -124,6 +124,39 @@
 
   arrive(".flagship > *", { trigger: ".flagship", stagger: 0.07 });
   arrive(".tools-intro h2");
+  arrive(".work-head > *", { trigger: ".work", stagger: 0.08 });
+  arrive(".stat", { trigger: ".numbers", stagger: 0.09 });
+
+  /* ---------------- Numbers: count up as they arrive ----------------
+     The markup already holds the real figure, so with no script (or a
+     reduced-motion reader) the number is simply there. */
+  gsap.utils.toArray(".stat-num[data-count]").forEach(function (el, i) {
+    var end = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    var sep = el.hasAttribute("data-sep");
+    var state = { v: 0 };
+    function paint() {
+      var t = state.v.toFixed(dec);
+      if (sep) t = Number(t).toLocaleString("en-US");
+      el.textContent = t;
+    }
+    paint();
+    gsap.to(state, {
+      v: end, duration: 1.6, ease: "expo.out", delay: 0.09 * i, onUpdate: paint,
+      scrollTrigger: { trigger: ".numbers", start: "top 82%" }
+    });
+  });
+
+  /* ---------------- Flagship phones: depth ----------------
+     The side phones sit further back and travel more than the centre one. */
+  gsap.fromTo(".phone-l", { yPercent: 10 }, {
+    yPercent: -10, ease: "none",
+    scrollTrigger: { trigger: ".flagship", start: "top bottom", end: "bottom top", scrub: 0.6 }
+  });
+  gsap.fromTo(".phone-r", { yPercent: 16 }, {
+    yPercent: -16, ease: "none",
+    scrollTrigger: { trigger: ".flagship", start: "top bottom", end: "bottom top", scrub: 0.6 }
+  });
 
   /* ---------------- Name card ----------------
      Tracking opens as the camera settles, then the whole line drifts up
