@@ -772,3 +772,20 @@ html.motion .work-head > * {
 
 /* The unlit ghost copy of the name block does not need its own pill. */
 .name-ghost .status-pill { display: none; }
+
+/* Portrait phones: the crystal sits three-quarters of the way across a
+   16:9 clip, so a full-screen cover crop cuts it out of frame. Here the
+   film takes the top of the stage, aimed at the crystal, and fades into
+   the name below it. js/home.js maps the beam from this box. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .name-bed {
+    height: 60%;
+    object-position: 77% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  }
+  .namecard.has-bed .name-stage {
+    align-content: end;
+    padding-bottom: clamp(3rem, 9vh, 5rem);
+  }
+}
