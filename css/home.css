@@ -364,6 +364,8 @@ html.motion .name-stage:hover::after { opacity: 1; }
 
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
 
+.link-arrow + .link-arrow { margin-left: 2rem; }
+
 /* ---------------- 4 · The work lane ----------------
    Infinite moving cards. The lane never stops; hovering a card pulls it
    forward in 3D, dims its neighbours and holds the lane still so you can
